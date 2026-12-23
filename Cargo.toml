@@ -1,0 +1,21 @@
+[package]
+name = "pulsar-battery"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Tiny KDE tray icon for the Pulsar X3 battery level"
+repository = "https://github.com/wolfedme/pulsar-battery-icon"
+
+[dependencies]
+ksni = { version = "0.3.9", default-features = false, features = ["async-io", "blocking"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

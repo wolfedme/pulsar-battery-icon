@@ -1,0 +1,5 @@
+# Lets the user at the screen read the battery of a Pulsar X3.
+SUBSYSTEM!="hidraw", GOTO="pulsar_battery_end"
+ATTRS{idVendor}=="3710", ATTRS{idProduct}=="5402|5403|3409|3410", ENV{.PULSAR_BATTERY}="1"
+ENV{.PULSAR_BATTERY}=="1", ATTRS{bInterfaceNumber}=="03", TAG+="uaccess"
+LABEL="pulsar_battery_end"
