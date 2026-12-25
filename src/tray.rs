@@ -67,6 +67,16 @@ impl Update {
             Self::Available(version) => format!("Update to version {version}"),
         })
     }
+
+    /// Many themes draw the update icon in a warning colour, so it only appears
+    /// when there is something to install.
+    fn icon(&self) -> &'static str {
+        match self {
+            Self::Available(_) => "system-software-update",
+            Self::UpToDate => "dialog-ok-apply",
+            Self::Disabled | Self::Unknown | Self::CheckFailed => "edit-find",
+        }
+    }
 }
 
 struct Tray {
@@ -126,9 +136,10 @@ impl ksni::Tray for Tray {
             }
             .into(),
             MenuItem::Separator,
+            item("Refresh now".into(), "view-refresh", || Event::Refresh),
         ];
         if let Some(label) = self.update.label() {
-            items.push(item(label, "system-software-update", || Event::Update));
+            items.push(item(label, self.update.icon(), || Event::Update));
         }
         items.push(item("Quit".into(), "application-exit", || Event::Quit));
         items
@@ -242,4 +253,18 @@ fn try_notify(icon: &str, summary: &str, body: &str) -> zbus::Result<()> {
         &(NAME, 0u32, icon, summary, body, actions, hints, -1i32),
     )?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shows_the_update_icon_only_for_an_update() {
+        let icon = "system-software-update";
+        assert_eq!(Update::Available("1.0.0".into()).icon(), icon);
+        for quiet in [Update::Unknown, Update::UpToDate, Update::CheckFailed] {
+            assert_ne!(quiet.icon(), icon);
+        }
+    }
 }

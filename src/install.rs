@@ -7,7 +7,7 @@
 use std::env;
 use std::fs;
 use std::io::{self, Write};
-use std::os::unix::fs::MetadataExt;
+use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -59,6 +59,7 @@ impl Paths {
         // Rename, because a running program cannot be overwritten in place.
         let new = self.program.with_extension("new");
         fs::copy(program, &new)?;
+        fs::set_permissions(&new, fs::Permissions::from_mode(0o755))?;
         fs::rename(new, &self.program)?;
         fs::create_dir_all(self.autostart.parent().expect("has a parent"))?;
         fs::write(&self.autostart, desktop_entry(&self.program))
