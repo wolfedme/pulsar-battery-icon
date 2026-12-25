@@ -26,5 +26,6 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+      - run: shellcheck install.sh scripts/*.sh
       - run: udevadm verify src/70-pulsar-battery.rules
       - run: cargo build --locked --release --target x86_64-unknown-linux-musl

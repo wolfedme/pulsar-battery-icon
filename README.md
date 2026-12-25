@@ -11,12 +11,8 @@ one notification when the battery reaches 20%.
 
 ## Install
 
-Download `pulsar-battery` from the
-[latest release](https://github.com/wolfedme/pulsar-battery-icon/releases/latest),
-then run this in the download folder:
-
 ```
-chmod +x pulsar-battery && ./pulsar-battery install
+curl -fsSL https://raw.githubusercontent.com/wolfedme/pulsar-battery-icon/main/install.sh | sh
 ```
 
 This installs the program to `/opt/pulsar-battery`, starts it now and at login,
@@ -24,7 +20,13 @@ and adds a udev rule so it can read the battery without root. It asks for your
 password for the folder and the rule. Running it again replaces an older
 version, even while that one is running.
 
+Run it as your normal user, without `sudo`.
+
 `/opt/pulsar-battery/pulsar-battery uninstall` removes everything.
+
+To install by hand instead, download `pulsar-battery` from the
+[latest release](https://github.com/wolfedme/pulsar-battery-icon/releases/latest)
+and run `chmod +x pulsar-battery && ./pulsar-battery install`.
 
 ## Updates
 
